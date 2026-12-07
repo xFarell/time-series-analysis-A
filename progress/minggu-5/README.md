@@ -46,27 +46,27 @@ dokumen ini sudah memakai pasangan yang benar.
 | Model | h=1 | h=7 | h=30 |
 |---|---|---|---|
 | Naive | **1,283** | 4,215 | 10,258 |
-| Random Forest | 1,503 | **4,038** | 10,232 |
+| Random Forest | 1,513 | **4,025** | 10,235 |
 | SARIMA | 1,626 | 4,575 | 13,240 |
-| XGBoost | 1,724 | 4,082 | **10,128** |
+| XGBoost | 1,729 | 4,066 | **10,130** |
 | Seasonal Naive | 4,247 | 4,215 | 11,231 |
 
 ### Bawang Merah
 | Model | h=1 | h=7 | h=30 |
 |---|---|---|---|
 | Naive | **1,126** | 3,731 | 10,328 |
-| Random Forest | 1,333 | 3,667 | 10,264 |
+| Random Forest | 1,346 | 3,669 | 10,268 |
 | SARIMA | 1,201 | 3,712 | 11,032 |
-| XGBoost | 1,378 | **3,642** | **10,209** |
+| XGBoost | 1,376 | **3,658** | **10,198** |
 | Seasonal Naive | 3,646 | 3,731 | 11,100 |
 
 ### Beras Premium
 | Model | h=1 | h=7 | h=30 |
 |---|---|---|---|
 | Naive | **0,820** | **1,916** | **3,779** |
-| Random Forest | 0,946 | 2,058 | 3,826 |
+| Random Forest | 0,954 | 2,052 | 3,834 |
 | SARIMA | 1,001 | 2,481 | 5,750 |
-| XGBoost | 1,014 | 2,080 | 3,987 |
+| XGBoost | 1,033 | 2,086 | 3,991 |
 | Seasonal Naive | 1,850 | 1,916 | 3,859 |
 
 ## Pemenang per komoditas × horizon (MASE terkecil)
@@ -76,11 +76,11 @@ dokumen ini sudah memakai pasangan yang benar.
 | Bawang Merah | Naive | XGBoost | XGBoost |
 | Beras Premium | Naive | Naive / Seasonal Naive | Naive |
 
-## Uji Diebold–Mariano (81 uji, 53 signifikan pada α = 0,05)
+## Uji Diebold–Mariano (81 uji, 52 signifikan pada α = 0,05)
 | Pasangan | Jumlah signifikan (dari 9) | Arah |
 |---|---|---|
 | SARIMA vs Naive | 8 | Naive lebih baik |
-| SARIMA vs RF | 7 | RF lebih baik |
+| SARIMA vs RF | 6 | RF lebih baik |
 | SARIMA vs XGBoost | 6 | XGBoost lebih baik |
 | SARIMA vs SNaive | 6 | campuran |
 | RF vs XGBoost | 3 | berimbang (5 dari 9 tidak signifikan) |
@@ -88,7 +88,7 @@ dokumen ini sudah memakai pasangan yang benar.
 | XGBoost vs Naive | 5 | XGBoost unggul di h=30 cabe/bawang |
 
 ## Kesimpulan
-1. **Random Forest dan XGBoost konsisten mengalahkan SARIMA** — signifikan di 7 dan 6 dari 9
+1. **Random Forest dan XGBoost konsisten mengalahkan SARIMA** — signifikan di 6 dan 6 dari 9
    kombinasi; keunggulan terbesar pada cabe rawit h=30 (MASE 13,24 → 10,13, MAPE 52,4% → 40,6%).
 2. **Keunggulan ML baru muncul pada horizon menengah–panjang.** Pada h=1, naive (harga
    kemarin) justru terbaik untuk semua komoditas — pasar pangan berperilaku *random walk*

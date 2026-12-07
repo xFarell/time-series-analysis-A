@@ -112,20 +112,20 @@ repo-root/
 | Model | Cabe | Bawang | Beras |
 |-------|------|--------|-------|
 | SARIMA | 52.39% | 16.44% | 0.82% |
-| Random Forest | 41.04% | 15.22% | 0.52% |
-| XGBoost | **40.55%** | **15.13%** | 0.54% |
+| Random Forest | 41.06% | 15.23% | 0.52% |
+| XGBoost | **40.57%** | **15.11%** | 0.54% |
 | Naive | 41.42% | 15.33% | **0.51%** |
 
 **MASE (metrik utama)** — pemenang per komoditas × horizon:
 
 | Komoditas | h=1 | h=7 | h=30 |
 |-----------|-----|-----|------|
-| Cabe Rawit | Naive (1.283) | RF (4.038) | XGBoost (10.128) |
-| Bawang Merah | Naive (1.126) | XGBoost (3.642) | XGBoost (10.209) |
+| Cabe Rawit | Naive (1.283) | RF (4.025) | XGBoost (10.130) |
+| Bawang Merah | Naive (1.126) | XGBoost (3.658) | XGBoost (10.198) |
 | Beras Premium | Naive (0.820) | Naive/SNaive (1.916) | Naive (3.779) |
 
 **Temuan utama:**
-- RF & XGBoost mengalahkan SARIMA secara signifikan (uji Diebold–Mariano: 7/9 dan 6/9 kombinasi), terutama cabe h=30.
+- RF & XGBoost mengalahkan SARIMA secara signifikan (uji Diebold–Mariano: 6/9 dan 6/9 kombinasi), terutama cabe h=30.
 - Pada h=1, *naive* (harga kemarin) justru terbaik untuk semua komoditas → pasar pangan berperilaku *random walk* jangka pendek.
 - RF vs XGBoost tidak berbeda nyata (6/9 uji tidak signifikan).
 - Beras paling stabil → model sederhana (SARIMA/naive) sudah memadai; cabe & bawang butuh model non-linear.
