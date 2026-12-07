@@ -72,20 +72,16 @@ repo-root/
 │   │   └── README.md
 │   ├── minggu-2/          # Poster Infografis
 │   │   └── progress2_poster.png
-│   └── minggu-3/          # SARIMA Modeling & Diagnostics
-│       ├── 02_sarima.ipynb
-│       ├── sarima_orders.csv
-│       ├── sarima_forecast_all.csv
-│       ├── sarima_metrics_summary.csv
-│       ├── sarima_metrics_per_fold.csv
-│       ├── sarima_residual_diagnostics.csv
-│       ├── sarima_bds_test.csv
-│       ├── sarima_model_summaries.txt
-│       ├── grid_search_*.csv
-│       ├── 03_acf_pacf_sarima.png
-│       ├── 04_residual_diagnostics.png
-│       ├── 05_sarima_forecast_vs_actual.png
-│       └── README.md
+│   ├── minggu-3/          # SARIMA & Random Forest
+│   │   ├── README.md
+│   │   ├── sarima/        # 02_sarima.ipynb + orders, forecast, metrik, diagnostik, 3 grafik
+│   │   └── random_forest/ # 03_random_forest.ipynb + forecast, metrik, importance, 4 grafik
+│   ├── minggu-4/          # XGBoost
+│   │   ├── README.md
+│   │   └── xgboost/       # 04_xgboost.ipynb + tuning, forecast, metrik, importance, 4 grafik
+│   └── minggu-5/          # Perbandingan & Uji Diebold-Mariano
+│       ├── README.md
+│       └── perbandingan/  # 05_perbandingan.ipynb + metrik, ranking, DM test, 3 grafik
 ```
 
 ---
@@ -103,16 +99,33 @@ repo-root/
    ```
 3. Jalankan notebook per minggu:
    - Minggu 1: `progress/minggu-1/00_etl.ipynb` → `01_eda.ipynb`
-   - Minggu 3: `progress/minggu-3/02_sarima.ipynb`
-   - Minggu 4 (akan datang): `progress/minggu-4/03_random_forest.ipynb` → `04_xgboost.ipynb`
-   - Minggu 5 (akan datang): `progress/minggu-5/05_perbandingan.ipynb`
+   - Minggu 3: `progress/minggu-3/sarima/02_sarima.ipynb` → `progress/minggu-3/random_forest/03_random_forest.ipynb`
+   - Minggu 4: `progress/minggu-4/xgboost/04_xgboost.ipynb`
+   - Minggu 5: `progress/minggu-5/perbandingan/05_perbandingan.ipynb`
 
 ---
 
-## 7. Hasil Sementara (Minggu 1-3)
+## 7. Hasil (Minggu 1-5)
 
-| Model | Cabe (MAPE h=30) | Bawang (MAPE h=30) | Beras (MAPE h=30) |
-|-------|------------------|---------------------|-------------------|
-| SARIMA | 51.36% | 16.16% | 0.81% |
+**MAPE h=30** (semakin kecil semakin baik):
 
-SARIMA cukup baik untuk beras (stabil), tapi error besar untuk cabe/bawang di horizon panjang → dibutuhkan ML non-linear.
+| Model | Cabe | Bawang | Beras |
+|-------|------|--------|-------|
+| SARIMA | 52.39% | 16.44% | 0.82% |
+| Random Forest | 41.04% | 15.22% | 0.52% |
+| XGBoost | **40.55%** | **15.13%** | 0.54% |
+| Naive | 41.42% | 15.33% | **0.51%** |
+
+**MASE (metrik utama)** — pemenang per komoditas × horizon:
+
+| Komoditas | h=1 | h=7 | h=30 |
+|-----------|-----|-----|------|
+| Cabe Rawit | Naive (1.283) | RF (4.038) | XGBoost (10.128) |
+| Bawang Merah | Naive (1.126) | XGBoost (3.642) | XGBoost (10.209) |
+| Beras Premium | Naive (0.820) | Naive/SNaive (1.916) | Naive (3.779) |
+
+**Temuan utama:**
+- RF & XGBoost mengalahkan SARIMA secara signifikan (uji Diebold–Mariano: 7/9 dan 6/9 kombinasi), terutama cabe h=30.
+- Pada h=1, *naive* (harga kemarin) justru terbaik untuk semua komoditas → pasar pangan berperilaku *random walk* jangka pendek.
+- RF vs XGBoost tidak berbeda nyata (6/9 uji tidak signifikan).
+- Beras paling stabil → model sederhana (SARIMA/naive) sudah memadai; cabe & bawang butuh model non-linear.
