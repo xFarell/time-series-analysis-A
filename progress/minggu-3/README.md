@@ -63,15 +63,15 @@ minggu-3/
 ## Random Forest — Metrik Forecasting (Pooled 3 Fold, N=518 per baris)
 | Komoditas | Horizon | MAE | RMSE | MAPE |
 |-----------|---------|-----|------|------|
-| Beras Premium | 1 | 19.77 | 49.30 | 0.12% |
-| Beras Premium | 7 | 43.50 | 86.76 | 0.27% |
-| Beras Premium | 30 | 81.95 | 133.11 | 0.52% |
-| Bawang Merah | 1 | 733.74 | 1,063.46 | 1.95% |
-| Bawang Merah | 7 | 2,014.48 | 2,725.40 | 5.32% |
-| Bawang Merah | 30 | 5,638.92 | 6,901.43 | 15.22% |
-| Cabe Rawit | 1 | 2,643.42 | 5,942.38 | 4.82% |
-| Cabe Rawit | 7 | 7,246.64 | 10,812.37 | 14.07% |
-| Cabe Rawit | 30 | 18,503.84 | 23,343.25 | 41.04% |
+| Beras Premium | 1 | 19.95 | 49.74 | 0.13% |
+| Beras Premium | 7 | 43.36 | 86.67 | 0.27% |
+| Beras Premium | 30 | 82.12 | 133.24 | 0.52% |
+| Bawang Merah | 1 | 740.88 | 1,068.69 | 1.97% |
+| Bawang Merah | 7 | 2,015.73 | 2,726.21 | 5.32% |
+| Bawang Merah | 30 | 5,641.01 | 6,903.26 | 15.23% |
+| Cabe Rawit | 1 | 2,662.07 | 5,951.12 | 4.85% |
+| Cabe Rawit | 7 | 7,222.91 | 10,794.19 | 14.03% |
+| Cabe Rawit | 30 | 18,509.60 | 23,353.66 | 41.06% |
 
 - Feature engineering: lag 1/2/3/7/14/30, rolling mean & std 7/14/30 (shift 1), fitur kalender
 - Rolling origin 3 fold, h=1/7/30, fit ulang tiap origin (expanding window)
