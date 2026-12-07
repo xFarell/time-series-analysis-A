@@ -24,15 +24,15 @@ minggu-4/
 ## Hasil — Metrik Forecasting (Pooled 3 Fold, N=518 per baris)
 | Komoditas | Horizon | MAE | RMSE | MAPE | MASE |
 |-----------|---------|-----|------|------|------|
-| Beras Premium | 1 | 21.17 | 52.06 | 0.13% | 1.014 |
-| Beras Premium | 7 | 44.01 | 87.50 | 0.28% | 2.080 |
-| Beras Premium | 30 | 85.71 | 134.62 | 0.54% | 3.987 |
-| Bawang Merah | 1 | 758.10 | 1,071.37 | 2.02% | 1.378 |
-| Bawang Merah | 7 | 2,000.53 | 2,691.85 | 5.28% | 3.642 |
-| Bawang Merah | 30 | 5,609.05 | 6,871.64 | 15.13% | 10.209 |
-| Cabe Rawit | 1 | 3,034.53 | 6,246.06 | 5.67% | 1.724 |
-| Cabe Rawit | 7 | 7,324.52 | 10,900.27 | 14.21% | 4.082 |
-| Cabe Rawit | 30 | 18,341.49 | 23,080.08 | 40.55% | 10.128 |
+| Beras Premium | 1 | 21.64 | 51.85 | 0.14% | 1.033 |
+| Beras Premium | 7 | 44.14 | 87.10 | 0.28% | 2.086 |
+| Beras Premium | 30 | 85.85 | 134.28 | 0.54% | 3.991 |
+| Bawang Merah | 1 | 757.55 | 1,062.43 | 2.01% | 1.376 |
+| Bawang Merah | 7 | 2,009.47 | 2,693.10 | 5.30% | 3.658 |
+| Bawang Merah | 30 | 5,603.10 | 6,869.92 | 15.11% | 10.198 |
+| Cabe Rawit | 1 | 3,043.27 | 6,239.29 | 5.65% | 1.729 |
+| Cabe Rawit | 7 | 7,293.98 | 10,889.98 | 14.15% | 4.066 |
+| Cabe Rawit | 30 | 18,343.40 | 23,071.89 | 40.57% | 10.130 |
 
 > Catatan: angka memakai pasangan yang benar (`target = origin + h`). Notebook sudah dipatch
 > dari `test_idx[i + h - 1]` menjadi `test_idx[i + h]`; detail di `progress/minggu-5/README.md`.
