@@ -5,8 +5,8 @@ cabe_rawit
 ==============================================================================================
 Dep. Variable:                             cabe_rawit   No. Observations:                 1339
 Model:             SARIMAX(3, 1, 1)x(2, 1, [1, 2], 7)   Log Likelihood              -12964.705
-Date:                                Mon, 23 Nov 2026   AIC                          25947.410
-Time:                                        17:23:14   BIC                          25994.037
+Date:                                Sun, 13 Dec 2026   AIC                          25947.410
+Time:                                        13:49:58   BIC                          25994.037
 Sample:                                    01-01-2023   HQIC                         25964.895
                                          - 08-31-2026                                         
 Covariance Type:                                  opg                                         
@@ -40,8 +40,8 @@ bawang_merah
 ==============================================================================================
 Dep. Variable:                           bawang_merah   No. Observations:                 1339
 Model:             SARIMAX(3, 1, 3)x(1, 1, [1, 2], 7)   Log Likelihood              -10940.740
-Date:                                Mon, 23 Nov 2026   AIC                          21901.480
-Time:                                        17:23:14   BIC                          21953.281
+Date:                                Sun, 13 Dec 2026   AIC                          21901.480
+Time:                                        13:49:58   BIC                          21953.281
 Sample:                                    01-01-2023   HQIC                         21920.906
                                          - 08-31-2026                                         
 Covariance Type:                                  opg                                         
@@ -76,8 +76,8 @@ beras_premium
 ==============================================================================================
 Dep. Variable:                          beras_premium   No. Observations:                 1339
 Model:             SARIMAX(3, 1, 3)x(0, 1, [1, 2], 7)   Log Likelihood               -7473.046
-Date:                                Mon, 23 Nov 2026   AIC                          14964.092
-Time:                                        17:23:14   BIC                          15010.713
+Date:                                Sun, 13 Dec 2026   AIC                          14964.092
+Time:                                        13:49:58   BIC                          15010.713
 Sample:                                    01-01-2023   HQIC                         14981.576
                                          - 08-31-2026                                         
 Covariance Type:                                  opg                                         
